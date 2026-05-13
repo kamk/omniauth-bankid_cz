@@ -1,0 +1,47 @@
+module OmniAuth
+  module BankidCz
+    VERSION: String
+  end
+
+  module Strategies
+    class BankidCz
+      SANDBOX_SITE: String
+      PRODUCTION_SITE: String
+      CLIENT_ASSERTION_TYPE: String
+
+      SESSION_STATE_KEY: String
+      SESSION_NONCE_KEY: String
+      SESSION_CODE_VERIFIER_KEY: String
+      SESSION_REDIRECT_URI_KEY: String
+
+      class Error < StandardError
+      end
+
+      class ConfigurationError < Error
+      end
+
+      class CallbackError < Error
+      end
+
+      class TokenError < Error
+      end
+
+      class IdTokenError < Error
+      end
+
+      def self.site_for_environment: (?untyped env) -> String
+      def self.logout_url: (?untyped params) -> String
+      def self.clear_jwks_cache!: () -> untyped
+
+      def logout_url: (?untyped params) -> String
+      def site: () -> String
+      def issuer: () -> String
+    end
+  end
+end
+
+module Omniauth
+  module BankidCz
+    VERSION: String
+  end
+end
