@@ -79,7 +79,8 @@ module OmniAuth
 
       extra do
         {
-          "raw_info" => id_token_claims
+          "raw_info" => id_token_claims,
+          "state" => @auth_state
         }
       end
 
@@ -153,7 +154,7 @@ module OmniAuth
         validate_required_options!
         raise_callback_error!(request.params["error"], request.params["error_description"]) if request.params["error"]
 
-        validate_state!
+        @auth_state = validate_state!
         code = request.params["code"]
         raise CallbackError, "Missing authorization code" if empty?(code)
 
@@ -302,6 +303,8 @@ module OmniAuth
         expected_state = session[SESSION_STATE_KEY]
         actual_state = request.params["state"]
         raise CallbackError, "Invalid state" unless secure_compare(expected_state, actual_state)
+
+        actual_state
       end
 
       def raise_callback_error!(error, description)

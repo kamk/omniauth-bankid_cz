@@ -113,6 +113,7 @@ class OmniAuth::TestBankidCz < Minitest::Test
     assert_equal id_token, captured_auth.credentials.id_token
     assert_equal "Jan Novak", captured_auth.info.name
     assert_equal "subject-123", captured_auth.extra.raw_info.sub
+    assert_equal "state-value", captured_auth.extra.state
     assert_empty session
 
     token_request = token_requests.fetch(0)

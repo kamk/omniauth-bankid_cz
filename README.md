@@ -55,15 +55,19 @@ auth.credentials.token        # access_token
 auth.credentials.refresh_token
 auth.credentials.id_token
 auth.extra.raw_info           # validated id_token claims
+auth.extra.state              # validated authentication request state
 ```
 
 For logout, redirect the user-agent to the BankID logout URL:
 
 ```ruby
+session[:bankid_id_token] = auth.credentials.id_token
+session[:bankid_auth_state] = auth.extra.state
+
 redirect_to OmniAuth::Strategies::BankidCz.logout_url(
   id_token_hint: session[:bankid_id_token],
   post_logout_redirect_uri: root_url,
-  state: SecureRandom.urlsafe_base64(32)
+  state: session[:bankid_auth_state]
 ), allow_other_host: true
 ```
 
