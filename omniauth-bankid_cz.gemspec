@@ -10,7 +10,7 @@ Gem::Specification.new do |spec|
 
   spec.summary = "OmniAuth strategy for Czech BankID"
   spec.description = "This is strategy for OmniAuth library providing an authentication using Czech BankID (https://bankid.cz)"
-  spec.homepage = "https://github.com/kamk/omniauth-bankid_cz"
+  spec.homepage = "https://github.com/wbtcb/omniauth-bankid_cz"
   spec.license = "MIT"
   spec.required_ruby_version = ">= 3.4.0"
 
